@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11162a">
+    <title>Owner Dashboard | My Digital Space</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            min-height: 100vh;
+            background: #0c1020;
+            color: #f5f7ff;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .brand { font-size: 22px; font-weight: bold; }
+        .brand span { color: #8290ff; }
+
+        h1 { font-size: 34px; }
+        p { color: #aab3cc; line-height: 1.6; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            padding: 24px;
+            background: #151b30;
+            border: 1px solid #2b3451;
+            border-radius: 15px;
+        }
+
+        .card h2 { font-size: 19px; }
+
+        a, button {
+            display: inline-block;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #7182ff;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .secondary {
+            background: #252e49;
+        }
+
+        #status {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="top">
+            <div class="brand">M my<span>digital</span>space</div>
+            <button id="logoutButton" class="secondary">Log out</button>
+        </header>
+
+        <p>YOUR PRIVATE WORKSPACE</p>
+        <h1>Welcome back!</h1>
+        <p id="account"></p>
+        <p id="status">Checking your login...</p>
+
+        <section class="grid">
+            <article class="card">
+                <h2>🗂️ Portfolio workspace</h2>
+                <p>Open your existing workspace to manage projects, learning notes, skills and your profile.</p>
+                <a href="index.html">Open workspace</a>
+            </article>
+
+            <article class="card">
+                <h2>🌍 Public portfolio</h2>
+                <p>See the version of your portfolio that visitors can view.</p>
+                <a class="secondary" href="visitor.html">View portfolio</a>
+            </article>
+
+            <article class="card">
+                <h2>🔐 Account security</h2>
+                <p>Your owner dashboard requires an authenticated account.</p>
+                <button id="logoutButton2" class="secondary">Sign out</button>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        (async function () {
+            const status = document.getElementById("status");
+
+            try {
+                const { data, error } =
+                    await supabaseClient.auth.getSession();
+
+                if (error || !data.session) {
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                document.getElementById("account").textContent =
+                    "Signed in as " + data.session.user.email;
+
+                status.textContent = "Your session is active.";
+            } catch (error) {
+                status.textContent =
+                    "Unable to verify your login. Please sign in again.";
+                return;
+            }
+
+            async function logout() {
+                await signOutOwner();
+            }
+
+            document.getElementById("logoutButton")
+                .addEventListener("click", logout);
+
+            document.getElementById("logoutButton2")
+                .addEventListener("click", logout);
+        })();
+    </script>
+</body>
+</html>
