@@ -1,0 +1,180 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11162a">
+    <title>Owner Login | My Digital Space</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #0c1020;
+            color: #f5f7ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            background: #151b30;
+            border: 1px solid #2b3451;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px #0005;
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .brand span {
+            color: #7c8cff;
+        }
+
+        h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: #aab3cc;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #394461;
+            background: #0d1325;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8290ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: 0;
+            border-radius: 9px;
+            background: #7182ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #message {
+            margin-top: 16px;
+            line-height: 1.5;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            display: block;
+            margin-top: 24px;
+            color: #b9c3ff;
+            text-align: center;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <div class="brand">M my<span>digital</span>space</div>
+
+        <h1>Owner login</h1>
+        <p class="muted">
+            Sign in to manage your projects, learning journal,
+            skills and profile.
+        </p>
+
+        <form id="loginForm">
+            <label for="email">Email address</label>
+            <input
+                id="email"
+                type="email"
+                autocomplete="username"
+                placeholder="Your account email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Your password"
+                required
+            >
+
+            <button id="loginButton" type="submit">Sign in</button>
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+
+        <a class="back" href="./">← Back to public portfolio</a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const button = document.getElementById("loginButton");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            message.textContent = "";
+            button.disabled = true;
+            button.textContent = "Signing in...";
+
+            try {
+                await signInOwner(
+                    document.getElementById("email").value.trim(),
+                    document.getElementById("password").value
+                );
+
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                message.textContent =
+                    "Sign-in failed. Check your email and password, then try again.";
+            } finally {
+                button.disabled = false;
+                button.textContent = "Sign in";
+            }
+        });
+    </script>
+</body>
+</html>
+```
