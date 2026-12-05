@@ -586,7 +586,226 @@ label {
     transition-duration: 0.01ms !important;
   }
 }
+/* LINKEDIN-STYLE PROFILE */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 24px auto;
+}
 
+.about-grid > .panel {
+    width: 100%;
+    box-sizing: border-box;
+}
 
-.avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-#profilePhotoInput{margin-bottom:8px}
+.about-grid > .panel:first-child {
+    padding: 28px;
+    border-radius: 12px;
+}
+
+.about-grid > .panel:first-child form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.about-grid > .panel:first-child label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.about-grid input:not([type="file"]),
+.about-grid textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    background: #fff;
+    color: #191919;
+    font: inherit;
+}
+
+#profilePhotoInput {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px dashed #8c959f;
+    border-radius: 8px;
+    background: #f6f8fa;
+}
+
+.profile-preview {
+    position: relative;
+    overflow: hidden;
+    padding: 0 !important;
+    border: 1px solid #d0d7de;
+    border-radius: 12px !important;
+    background: #fff;
+    color: #191919;
+}
+
+.preview-banner {
+    height: 150px;
+    background: linear-gradient(120deg, #173f67, #3976a8, #8db6ce);
+}
+
+.preview-content {
+    padding: 0 26px 26px;
+}
+
+.avatar.large {
+    width: 120px;
+    height: 120px;
+    margin-top: -60px;
+    margin-bottom: 20px;
+    position: relative;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8f0f7;
+    color: #174a70;
+    font-size: 32px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.profile-preview h2 {
+    margin: 8px 0;
+    font-size: 28px;
+    color: #191919;
+}
+
+.profile-preview h4 {
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #444;
+}
+
+.profile-preview .muted {
+    line-height: 1.7;
+}
+
+.profile-preview .preview-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.profile-preview .preview-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-preview .preview-stats b {
+    font-size: 21px;
+    color: #174a70;
+}
+
+.profile-preview .preview-note {
+    margin-top: 24px;
+    color: #666;
+}
+
+@media (min-width: 850px) {
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .preview-banner {
+        height: 110px;
+    }
+
+    .preview-content {
+        padding: 0 18px 22px;
+    }
+
+    .avatar.large {
+        width: 100px;
+        height: 100px;
+        margin-top: -50px;
+    }
+}
+
+/* About Me: show the public-facing profile before the edit form */
+#about-page .about-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+#about-page .about-grid > .profile-preview {
+  order: 0;
+  width: 100%;
+  max-width: 100%;
+}
+#about-page .about-grid > section:first-child {
+  order: 1;
+  width: 100%;
+}
+#about-page .profile-preview .preview-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 26px 26px;
+}
+#about-page .profile-preview .preview-banner {
+  height: 120px;
+}
+#about-page .profile-preview .large {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  margin-top: -42px;
+  object-fit: cover;
+}
+#about-page .profile-preview .preview-content h2 {
+  font-size: 28px;
+  line-height: 1.25;
+}
+#about-page .profile-preview .preview-content h4 {
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+#about-page .profile-preview .preview-content > .muted {
+  font-size: 13px;
+  line-height: 1.7;
+}
+#about-page .profile-preview .preview-stats {
+  max-width: 480px;
+  margin-top: 22px;
+}
+#about-page .profile-preview .preview-stats small {
+  font-size: 11px;
+}
+#about-page #profileForm {
+  max-width: 850px;
+}
+@media (max-width: 760px) {
+  #about-page .profile-preview .preview-content {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  #about-page .profile-preview .preview-banner {
+    height: 95px;
+  }
+  #about-page .profile-preview .preview-content h2 {
+    font-size: 24px;
+  }
+}
