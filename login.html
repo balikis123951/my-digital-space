@@ -168,7 +168,7 @@
                 window.location.href = "dashboard.html";
             } catch (error) {
                 message.textContent =
-                    "Sign-in failed. Check your email and password, then try again.";
+                    "errorMessage.textContent = error.message;";
             } finally {
                 button.disabled = false;
                 button.textContent = "Sign in";
